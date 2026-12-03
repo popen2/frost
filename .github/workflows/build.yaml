@@ -37,7 +37,7 @@ on:
 
 env:
   NODEJS_VERSION: 22
-  AWS_IAM_AUTHENTICATOR_VERSION: 0.7.23
+  AWS_IAM_AUTHENTICATOR_VERSION: 0.7.24
 
 jobs:
   build:
@@ -70,7 +70,7 @@ jobs:
       #
       # To refresh after bumping AWS_IAM_AUTHENTICATOR_VERSION:
       #
-      #   V=0.7.23
+      #   V=0.7.24
       #   for t in darwin_amd64 darwin_arm64 linux_amd64 linux_arm64 windows_amd64.exe; do
       #     curl -fsSL "https://github.com/kubernetes-sigs/aws-iam-authenticator/releases/download/v${V}/aws-iam-authenticator_${V}_${t}" \
       #       | shasum -a 256 | sed "s/-/${t}/"
@@ -81,22 +81,22 @@ jobs:
         include:
           - os: { name: darwin, runs-on: macos-latest, aws: darwin, exe: "" }
             arch: { name: x86_64, aws: amd64, electron: x64 }
-            authenticator_sha256: 01ef933593470a27454aa49f7d88174c606e26b1f337ef23cbe1e62a39682f30
+            authenticator_sha256: d847e6bea0310912b6deb5431b60ad668232233a75133e027b74b6e508c9f92a
           - os: { name: darwin, runs-on: macos-latest, aws: darwin, exe: "" }
             arch: { name: arm64, aws: arm64, electron: arm64 }
-            authenticator_sha256: fd45a314ea6b1e7f15619c6a967b34e48cc82d62cd1ef645cd4fbf0ce6688f47
+            authenticator_sha256: cd17cb33b1412c7178c204a4d7a8de5badeb2b1a8281c67887b6ca697904bffe
           - os: { name: linux, runs-on: ubuntu-latest, aws: linux, exe: "" }
             arch: { name: x86_64, aws: amd64, electron: x64 }
-            authenticator_sha256: 77ad1949e7697ad275ea34c6f21eb4e8a5fbe94b082a043f2c14f1e823959682
+            authenticator_sha256: 136e41012ee248d1949ec7b512ac37ec79830f2ab196484f8e650e29e57ad853
           - os: { name: linux, runs-on: ubuntu-latest, aws: linux, exe: "" }
             arch: { name: arm64, aws: arm64, electron: arm64 }
-            authenticator_sha256: 7d93afcd0a4fb04b5bf48b56f14fc96df6b4a78b024166b628f7111f35ae107a
+            authenticator_sha256: 0e1790be798dbf4462ce552f660e02d6aa3373ad9642b6c54f9964eb981766c6
           - os: { name: win32, runs-on: windows-latest, aws: windows, exe: ".exe" }
             arch: { name: x86_64, aws: amd64, electron: x64 }
-            authenticator_sha256: f19620486b58a41c2eb2e38c736747965bd86cb859191a2e544ca1bacb76346f
+            authenticator_sha256: eb35cf2c8d87a1dce3ee3de49c84c4ac26b5d8c930e20eaf812f62800da955fa
           - os: { name: win32, runs-on: windows-latest, aws: windows, exe: ".exe" }
             arch: { name: arm64, aws: amd64, electron: arm64 }
-            authenticator_sha256: f19620486b58a41c2eb2e38c736747965bd86cb859191a2e544ca1bacb76346f
+            authenticator_sha256: eb35cf2c8d87a1dce3ee3de49c84c4ac26b5d8c930e20eaf812f62800da955fa
     runs-on: ${{ matrix.os.runs-on }}
     steps:
       - name: 📥 Checkout code
