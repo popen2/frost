@@ -49,5 +49,16 @@
     "slugify": "^1.6.9",
     "update-electron-app": "^3.3.0",
     "uuid": "^14.0.3"
+  },
+  "overrides": {
+    "@electron/rebuild": {
+      "node-gyp": "^13.2.0"
+    },
+    "electron-winstaller": {
+      "@electron/asar": "^4.3.4"
+    },
+    "temp": {
+      "rimraf": "^6.1.4"
+    }
   }
 }

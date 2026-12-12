@@ -422,9 +422,26 @@ Each platform branch exists for a reason.
   and `docs/docs/platforms.html` say so, because the in-place updater does not
   check the OS version before installing.
 
-- **No `overrides` block.** The former entries are resolved by upgrading
-  parents. Prefer that over adding an override, and re-check `npm audit` with
-  the block empty first.
+- **Three scoped `overrides`, each with an exit.** `npm audit` is at zero and
+  should stay there; a release goes out with no known advisory. Each entry
+  replaces a dependency no upstream release has fixed yet, scoped to the one
+  parent that needs it, and each goes as soon as that parent catches up —
+  re-check `npm audit` with the entry removed after every upgrade.
+  - `@electron/rebuild` → `node-gyp@^13`. Its own range is `^12`, which brings
+    `tar@7` (high advisories, fixed in `tar` 8.1); `node-gyp` 13 moved to
+    `tar@^8.0.2` itself. The rebuild compiles only when a dependency has native
+    code, and Frost has none.
+  - `electron-winstaller` → `@electron/asar@^4.3.4`, and `temp` →
+    `rimraf@^6.1.4`. Both old majors bring `glob` 7 (GHSA-c6wh-w8c3-cv3g,
+    fixed only in `glob` 14.0.6). `electron-winstaller` calls nothing but
+    `asar.extractFile()` (sync) and `temp.track()` / `temp.mkdir()`, whose
+    exit cleanup is `rimraf.sync()`; all three survive the new majors.
+    `@electron/asar` 4 is ESM loaded from CommonJS, which needs Node ≥ 22.12 —
+    already the floor (see `NODEJS_VERSION`). Only the Windows rows of CI run
+    this code; a red Windows `make` after touching these is the first place
+    to look.
+  - `npm audit fix --force` "fixes" the `glob` chain by downgrading
+    `maker-squirrel` to 7.3.0; don't.
 - `axios` was unused and was dropped. The app makes no direct HTTP calls.
 
 ## AWS IAM authenticator
