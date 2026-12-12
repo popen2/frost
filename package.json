@@ -11,10 +11,9 @@
   "type": "module",
   "main": "./dist/main.js",
   "scripts": {
-    "build:icons": "copyfiles --up 1 \"./src/icons/**/TrayIcon*.png\" ./dist/",
-    "build:html": "copyfiles --up 1 \"./src/dashboard.html\" ./dist/",
+    "build:assets": "node tools/copy-assets.js",
     "build:overlay": "tsc -p tsconfig.overlay.json",
-    "build": "tsc && npm run build:icons && npm run build:html && npm run build:overlay",
+    "build": "tsc && npm run build:assets && npm run build:overlay",
     "watch": "tsc -w",
     "lint": "oxlint src",
     "test:overlay": "electron tools/test-login-overlay.js",
@@ -29,7 +28,6 @@
     "@electron-forge/maker-zip": "^8.0.1",
     "@types/electron-prompt": "^1.6.5",
     "@types/ini": "^4.1.1",
-    "copyfiles": "^2.4.1",
     "electron": "^45.7.0",
     "oxlint": "^1.97.0",
     "typescript": "^7.0.2"
