@@ -53,6 +53,12 @@
   "overrides": {
     "@electron/rebuild": {
       "node-gyp": "^13.2.0"
+    },
+    "electron-winstaller": {
+      "@electron/asar": "^4.3.4"
+    },
+    "temp": {
+      "rimraf": "^6.1.4"
     }
   }
 }
