@@ -422,9 +422,24 @@ Each platform branch exists for a reason.
   and `docs/docs/platforms.html` say so, because the in-place updater does not
   check the OS version before installing.
 
-- **No `overrides` block.** The former entries are resolved by upgrading
-  parents. Prefer that over adding an override, and re-check `npm audit` with
-  the block empty first.
+- **One `overrides` entry, and it has an exit.** `@electron/rebuild` 4.2.1
+  (via Forge's `core-utils`) still asks for `node-gyp@^12`, which brings
+  `tar@7`, under a high advisory fixed only in `tar` 8.1. `node-gyp` 13 moved
+  to `tar@^8.0.2` itself, so the override pins `node-gyp` to `^13` under
+  `@electron/rebuild` only, getting ahead of a change upstream is already
+  making rather than patching a library under its own feet. Drop it as soon as
+  `@electron/rebuild` allows `node-gyp` 13. The rebuild only compiles anything
+  when a dependency has native code, and Frost has none. Prefer upgrading
+  parents over adding another override, and re-check `npm audit` with the
+  block empty first.
+- **`glob` 7 stays, flagged moderate (GHSA-c6wh-w8c3-cv3g).** The fix is
+  `glob` 14.0.6 and was never backported. The copies left are
+  `maker-squirrel` → `electron-winstaller` → `@electron/asar@3` and
+  `temp` → `rimraf@2.6`, both on `glob`'s callback API, which `glob` 9
+  removed, so overriding `glob` would break the Windows build in a way only a
+  Windows host can show. They glob over Forge's own output, never over input
+  anyone else controls. `npm audit fix --force` "fixes" it by downgrading
+  `maker-squirrel` to 7.3.0; don't.
 - `axios` was unused and was dropped. The app makes no direct HTTP calls.
 
 ## AWS IAM authenticator
