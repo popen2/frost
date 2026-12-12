@@ -17,11 +17,14 @@ main process. Three exceptions:
   an import makes the output a module, which is not injectable as a classic
   script, and is why each signal constant is duplicated in its main-process
   counterpart rather than shared.
-- `src/dashboard.html` is copied verbatim by `build:html` and is neither
+- `src/dashboard.html` is copied verbatim by `build:assets` and is neither
   type-checked nor linted.
 
-Any other copied asset needs its own `copyfiles` step in the `build` script; a
-missing one fails at runtime only.
+`build:assets` is `tools/copy-assets.js`, plain Node with no dependencies. Any
+other asset the app reads off disk needs a rule in its `RULES`: a file missing
+from `dist/` fails at runtime only, while a rule that matches nothing fails the
+build. It replaced `copyfiles`, which was unmaintained and brought a vulnerable
+`glob` with it; don't bring back a dependency for copying files.
 
 ## Prefer these modules over doing it inline
 
